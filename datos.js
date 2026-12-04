@@ -516,7 +516,7 @@ const DATOS = {
       "Jimena Berutti", "Julieta Zárate"
     ],
       // Goles del Clausura según la tabla de goleadoras de la liga (maxi-actualizar.js).
-      goles:{"Magali Prisco":33, "Julieta Milanesi":23, "Maru Pereiras":23, "Marcela Rodríguez":20, "Agustina Bajko":10, "Ariadna Aristizabal":9, "Florencia Rossaro":9, "Paula Subiza":7, "Jimena Berutti":5, "Agustina Michl":4, "Camila Seguin":3, "Julieta Biazzo":2, "María Varela":2, "Sofía Dekker":1, "Camila Lalin":1, "Giselle Loffler":1, "Martina Panetta":1, "Martina Quintana":1, "Julieta Zárate":1},
+      goles:{"Magali Prisco":38, "Maru Pereiras":27, "Julieta Milanesi":24, "Marcela Rodríguez":23, "Ariadna Aristizabal":12, "Agustina Bajko":10, "Agustina Michl":9, "Florencia Rossaro":9, "Paula Subiza":7, "Jimena Berutti":6, "María Varela":5, "Camila Seguin":3, "Julieta Biazzo":2, "Sofía Dekker":1, "Camila Lalin":1, "Giselle Loffler":1, "Martina Panetta":1, "Martina Quintana":1, "Julieta Zárate":1},
       // Dorsales según la lista del club (septiembre 2026).
       dorsales:{"Camila Lalin":3, "Nahir Alvarez":4, "Maru Pereiras":5, "Tiziana Sanfelice":6, "Magali Prisco":7, "Giselle Loffler":8, "Camila Seguin":9, "Julieta Zárate":10, "Ariadna Aristizabal":11, "Martina Quintana":12, "Marcela Rodríguez":13, "Agustina Michl":14, "Florencia Rossaro":18, "Paula Subiza":19, "Agustina Bajko":20, "Valentina Bajko":21, "Mora Otamendi":22, "Mariana Benítez":24, "Julieta Biazzo":25, "Julieta Milanesi":27, "Martina Panetta":31, "Jimena Berutti":47}, partidos:[
       {f:"2026-08-29",c:"L",r:"Manuel Belgrano",n:1,h:"09:15",g:"12-20"},{f:"2026-09-05",c:"V",r:"Instituto Manuel Belgrano",n:2,sede:"Polideportivo N. Kirchner (Ezeiza)",g:"18-19"},
@@ -524,22 +524,22 @@ const DATOS = {
       {f:"2026-09-26",c:"V",r:"Las 2P",n:4,h:"10:00",sede:"Polideportivo N. Kirchner (Ezeiza)",g:"15-18"},{f:"2026-10-03",c:"V",r:"Panteras Handball",n:5,h:"14:30",sede:"Instituto Manuel Belgrano Quilmes",g:"14-16"},
       {f:"2026-10-10",c:"V",r:"Golondrinas",n:6,h:"13:00",sede:"Polideportivo N. Kirchner (Ezeiza)",g:"26-11"},
       {f:"2026-10-17",c:"V",r:"Club Social",n:7,h:"16:00",sede:"Polideportivo N. Kirchner (Ezeiza)",g:"16-19"},
-      {f:"2026-11-07",c:"L",r:"47 Handball Club",n:9,h:"13:15"},{f:"2026-11-09",c:"V",r:"Villa Vatteone",n:8,h:"15:00",sede:"Polideportivo N. Kirchner (Ezeiza)",g:"14-19"},
+      {f:"2026-11-07",c:"L",r:"47 Handball Club",n:9,h:"13:15",g:"15-13"},{f:"2026-11-09",c:"V",r:"Villa Vatteone",n:8,h:"15:00",sede:"Polideportivo N. Kirchner (Ezeiza)",g:"14-19"},
       {f:"2026-11-14",c:"V",r:"La Patriada",n:10,h:"13:00",sede:"Polideportivo N. Kirchner (Ezeiza)",g:"26-14"},
-      {f:"2026-11-28",c:"V",r:"CAQ Handball",n:11,sinHora:true,sede:"Polideportivo N. Kirchner (Ezeiza)"}
+      {f:"2026-11-28",c:"V",r:"CAQ Handball",n:11,sede:"Polideportivo N. Kirchner (Ezeiza)",g:"10-20"}
     ], tabla:[
-      [1,"Villa Vatteone",28,10,8,2,0,193,136],
-      [2,"Panteras Handball",27,10,8,1,1,192,134],
-      [3,"Manuel Belgrano",25,9,7,2,0,199,113],
-      [4,"Instituto Manuel Belgrano",21,10,5,1,4,131,132],
-      [5,"Las 2P",21,10,5,1,4,195,168],
-      [6,"Team Ezeiza",20,10,5,0,5,155,159],
-      [7,"47 Handball Club",19,9,5,0,4,181,162],
-      [8,"Club Social",18,10,4,0,6,146,193],
-      [9,"CAQ Handball",16,9,3,1,5,139,136],
-      [10,"Ateneo Don Bosco",15,9,3,0,6,156,150],
-      [11,"La Patriada",12,10,1,0,9,119,199],
-      [12,"Golondrinas",10,10,0,0,10,105,229]
+      [1,"Manuel Belgrano",31,11,9,2,0,230,120],
+      [2,"Villa Vatteone",31,11,9,2,0,213,155],
+      [3,"Panteras Handball",28,11,8,1,2,206,150],
+      [4,"Instituto Manuel Belgrano",24,11,6,1,4,150,142],
+      [5,"47 Handball Club",23,11,6,0,5,221,200],
+      [6,"Las 2P",22,11,5,1,5,214,188],
+      [7,"Team Ezeiza",21,11,5,0,6,178,186],
+      [8,"Club Social",21,11,5,0,6,162,207],
+      [9,"CAQ Handball",20,11,4,1,6,159,148],
+      [10,"Ateneo Don Bosco",19,11,4,0,7,181,183],
+      [11,"La Patriada",13,11,1,0,10,129,218],
+      [12,"Golondrinas",11,11,0,0,11,112,258]
     ] }
   ],
 
@@ -563,6 +563,28 @@ const DATOS = {
   //     { t:"video",     v:"https://www.youtube.com/watch?v=...", alt:"de qué es el video" }
   //     { t:"link",      v:"https://...", texto:"Ver en Instagram" }
   noticias: [
+    {
+      slug: "torneo-interno-souto-cueto",
+      fecha: "2026-12-03",
+      etiqueta: "Formativas",
+      titulo: "Julián Souto Cueto entrenó con las formativas del Bosco",
+      copete: "Arrancó el torneo interno de Minis a Menores y la primera jornada fue para jugar con la familia. El jueves se sumó un invitado: un jugador de selección, familiar de una de nuestras jugadoras.",
+      foto: "fotos/noticias/2026-12-torneo-interno-01.jpg",
+      alt: "Las categorías formativas del club y sus familias, todos juntos en la cancha de Don Bosco 116, con las pecheras de colores del entrenamiento",
+      pie: "Jugadoras, hermanos, madres, padres y abuelos, en la foto del final de la jornada.",
+      cuerpo: [
+        { t: "texto", v: "Fue una tarde de puro juego. Jugadoras y familiares compartieron la 40x20, que era justamente la consigna de la primera jornada: jugar en familia." },
+        { t: "texto", v: "El torneo interno junta a todas las categorías de Minis a Menores y recién arranca." },
+        { t: "texto", v: "La particularidad de este jueves fue el invitado. Julián Souto Cueto, que hoy juega en Ballester y tiene pasado europeo, es familiar de una de nuestras jugadoras y se sumó al entrenamiento." },
+        { t: "texto", v: "No todos los días pasa por Don Bosco 116 un jugador de selección, así que aprovechamos para hacerle dos preguntas." },
+        { t: "texto", v: "—¿Qué te pareció la jornada?" },
+        { t: "cita", quien: "Julián Souto Cueto", v: "La jornada, muy linda. Siempre está bueno que la familia venga a acompañar a los chicos. Creo que es fundamental: sin el apoyo de la familia, en categorías como minis o infantiles, es imposible. El entrenamiento salió espectacular y quedé muy contento con todo lo que se vivió hoy acá." },
+        { t: "texto", v: "—¿Qué tan importante es que los chicos se metan en el handball desde chiquitos?" },
+        { t: "cita", quien: "Julián Souto Cueto", v: "Que los nenes arranquen a practicar desde las categorías de base es importantísimo. Hay cosas que se enseñan ahí que, si uno no las aprende en ese momento, después de más grande son más difíciles de incorporar: los gestos de tiro, el pase, la recepción. Cosas fundamentales que con los años se les notan a los chicos que pudieron arrancar desde chiquitos. Obvio que después hay excepciones, chicos que arrancan en cadetes y terminan jugando en selección y se destacan. Pero me saco el sombrero por el trabajo que hacen acá en el Don Bosco con todas las categorías infantiles." },
+        { t: "foto", v: "fotos/noticias/2026-12-torneo-interno-02.jpg", alt: "Una de las categorías formativas posando frente al arco, con las camisetas rosa y azul del club", pie: "Una de las categorías de la tira formativa, en la foto de después del entrenamiento." },
+        { t: "texto", v: "Felicitaciones a los profes, que vienen haciendo un trabajo increíble con las inferiores. Y gracias a cada familiar que se acercó y disfrutó con nosotros." }
+      ]
+    },
     {
       slug: "fiesta-fin-de-ano-2026",
       fecha: "2026-11-25",
