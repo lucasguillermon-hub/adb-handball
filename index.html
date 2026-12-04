@@ -1240,6 +1240,28 @@ if (prox){
     '<div class="prox' + (p.c === "L" ? " local" : "") + '"><div class="rival-inicial">' + escudoRival(p.r) + '</div>'
     + '<div><b>' + pl.nombre + '</b><span>' + DIA_SEM(p.f) + ' ' + DIA_MES(p.f) + ' · ' + horaTxt(p, pl) + ' · vs ' + p.r
     + '<br><em>' + dondeSeJuega(p) + '</em></span></div></div>').join("");
+} else {
+  // Se terminó el torneo y no hay próximo partido. El estado de base del tablero son los
+  // guiones y el reloj en cero del HTML, así que sin esto la portada queda rota entre el
+  // último partido del año y el primero del que viene: muestra el último resultado.
+  const jugados = [];
+  DATOS.planteles.forEach(pl => pl.partidos.forEach(p => {
+    if (p.c !== "libre" && p.g) jugados.push({ pl, p, d: cuando(p, pl) });
+  }));
+  const ult = jugados.sort((a, b) => b.d - a.d)[0];
+  if (!ult) $("#tablero").remove();
+  else {
+    const r = resultado(ult.p);
+    $("#tab-torneo").textContent = DATOS.torneo + " · Fecha " + nroFecha(ult.pl, ult.p);
+    $("#tab-fecha").textContent = "Último partido · " + DIA_SEM(ult.p.f) + " " + DIA_MES(ult.p.f);
+    $("#tab-plantel").textContent = ult.pl.nombre;
+    $("#tab-rival").textContent = ult.p.r;
+    $("#tab-inicial").innerHTML = escudoRival(ult.p.r);
+    $("#tab-cond").textContent = dondeSeJuega(ult.p);
+    $("#reloj").innerHTML = '<div style="min-width:auto;padding:12px 20px"><b>' + r.txt
+      + '</b><span>' + r.palabra + '</span></div>';
+    $(".presenta").remove();
+  }
 }
 
 /* ============================ franja de marcas ============================ */

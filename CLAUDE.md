@@ -276,3 +276,8 @@ confirmación y no publicó nada.
 Abrir el `index.html` en el navegador y verificar que el marcador de la portada calcula
 bien el próximo partido, que cada pestaña del fixture pinta sus 15 fechas y que
 el visor de fotos abre y cierra con Escape.
+
+Entre temporadas no hay próximo partido y el marcador muestra el último resultado jugado.
+El estado de base del tablero en el HTML son los guiones y el reloj en cero, así que ese
+camino tiene que seguir pisándolos: si se toca el marcador, probarlo también sin partidos
+por delante (por ejemplo borrando los `partidos` de todos los planteles en una copia).
