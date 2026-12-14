@@ -172,6 +172,13 @@ confirmación y no publicó nada.
   a Junior, 4º división masculino). Para actualizarlo, ver "Sincronizar con FeMeBal" en
   recetas.md. Maxihandball no está en FeMeBal: juega la Liga Maxi Handball (timbo.futbol) y se
   sincroniza con `herramientas/maxi-actualizar.js` (fixture con reprogramaciones, sede y tabla).
+  El torneo de cada plantel se busca **por el título que muestra al abrirlo**, no por la posición
+  de la tarjeta: la liga le agrega torneos a una categoría cuando quiere (los Super 8, el Apertura
+  del año siguiente) y los índices se corren, lo que rompió la sincronización el 27/11 y otra vez
+  el 14/12/2026. El índice que está en `TORNEOS` es solo una pista para no abrir seis torneos al
+  pedo; si el torneo se movió, el script lo encuentra igual y avisa el número nuevo por pantalla.
+  Cuando el club pase a jugar el Apertura hay que cambiar ahí los títulos (y la Primera ya no es
+  1º División: FeMeBal la tiene en Liga de Honor Plata).
 - Iniciación son grupos para quienes arrancan (11-13, 14-15 y 16-17 años), lunes y miércoles;
   no compiten. Horarios de entrenamiento según la planilla "Temporada 2026" (Horarios.jpeg,
   septiembre 2026).
@@ -277,7 +284,10 @@ Abrir el `index.html` en el navegador y verificar que el marcador de la portada 
 bien el próximo partido, que cada pestaña del fixture pinta sus 15 fechas y que
 el visor de fotos abre y cierra con Escape.
 
-Entre temporadas no hay próximo partido y el marcador muestra el último resultado jugado.
-El estado de base del tablero en el HTML son los guiones y el reloj en cero, así que ese
-camino tiene que seguir pisándolos: si se toca el marcador, probarlo también sin partidos
-por delante (por ejemplo borrando los `partidos` de todos los planteles en una copia).
+Entre temporadas no hay próximo partido, y hay dos lugares que de base muestran algo que no
+existe: el tablero de la portada (los guiones y el reloj en cero del HTML) y el prode (los dos
+casilleros, el botón y la línea del sponsor). Los dos tienen su rama para ese caso —el tablero
+muestra el último resultado jugado, el prode se apaga— y esas ramas tienen que seguir pisando
+el estado de base. Si se toca alguno de los dos, probarlo también sin partidos por delante
+(por ejemplo borrando los `partidos` de todos los planteles en una copia). La MVP no hace falta:
+la cierra el Worker el viernes siguiente al partido a las 20, así que se apaga sola.

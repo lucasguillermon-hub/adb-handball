@@ -21,18 +21,22 @@ const CHROME = [
 ].find(p => fs.existsSync(p));
 if (!CHROME) throw new Error("No encuentro Chrome");
 
-// Nombre corto → [rama, categoría, índice de la tarjeta del torneo]
+/* Nombre corto → [rama, categoría, título del torneo, pista de índice].
+   El torneo NO se busca por posición. La liga le agrega tarjetas a una categoría cuando se
+   le da la gana (los Super 8, el Apertura del año que viene) y los índices se corren: pasó
+   el 27/11/2026 con Juveniles y otra vez el 14/12/2026 con todas. Lo que no se mueve es el
+   título que muestra el torneo cuando se abre, así que es por ahí: se abren las tarjetas de
+   Clausura una por una hasta que el título da. La pista es por dónde empezar a probar, para
+   no abrir seis torneos al pedo; si no da, sigue con las demás y avisa el índice nuevo. */
 const TORNEOS = {
-  "mayores-a":  ["Femenino",  "Mayores",    8],
-  "mayores-b":  ["Femenino",  "Mayores",    15],
-  "masculino":  ["Masculino", "Mayores",    21],
-  "infantiles": ["Femenino",  "Infantiles", 7],
-  "menores":    ["Femenino",  "Menores",    7],
-  "cadetas":    ["Femenino",  "Cadetes",    7],
-  // Juveniles va en 8 y no en 7 como el resto: la liga le sumó dos tarjetas de Super 8 a esa
-  // categoría (27/11/2026) y le corrió los índices un lugar. El torneo es el 3er "Clausura".
-  "juveniles":  ["Femenino",  "Juveniles",  8],
-  "juniors":    ["Femenino",  "Junior",     7],
+  "mayores-a":  ["Femenino",  "Mayores",    /Clausura \| Mayores - 1º División - Femenino/,             10],
+  "mayores-b":  ["Femenino",  "Mayores",    /Clausura Ascenso \| Mayores - 3º División - Femenino/,     21],
+  "masculino":  ["Masculino", "Mayores",    /Clausura Permanencia \| Mayores - 4º División - Masculino/, 29],
+  "infantiles": ["Femenino",  "Infantiles", /Clausura \| Infantiles - C - Femenino/,                    7],
+  "menores":    ["Femenino",  "Menores",    /Clausura \| Menores - C - Femenino/,                       7],
+  "cadetas":    ["Femenino",  "Cadetes",    /Clausura \| Cadetes - C - Femenino/,                       10],
+  "juveniles":  ["Femenino",  "Juveniles",  /Clausura \| Juveniles - C - Femenino/,                     10],
+  "juniors":    ["Femenino",  "Junior",     /Clausura \| Junior - C - Femenino/,                        7],
 };
 
 const pedidos = process.argv.slice(2).length ? process.argv.slice(2) : Object.keys(TORNEOS);
@@ -89,11 +93,39 @@ const esperar = ms => new Promise(r => setTimeout(r, ms));
       await evaluar(fs.readFileSync(path.join(AQUI, "femebal-scraper.browser.js"), "utf8") + ";'ok'");
     };
 
+    /* Busca la tarjeta del torneo por su título. Primero prueba la pista; si no es esa, va
+       por las demás tarjetas de Clausura (las de Desarrollo y los Super 8 no son torneos
+       del Bosco). Abrir una tarjeta y leer el título es mucho más barato que juntar los
+       partidos, así que descartar las que no son sale casi gratis. */
+    const buscarTorneo = async (nombre, rama, cat, titulo, pista) => {
+      const r = JSON.stringify(rama), c = JSON.stringify(cat);
+      const tarjetas = await evaluar(`__abrir(${r}, ${c}, null)`);
+      const clausuras = tarjetas
+        .map(t => [Number(String(t).split(":")[0]), String(t)])
+        .filter(([i, t]) => !isNaN(i) && /Clausura/.test(t) && !/Desarrollo|Super 8/.test(t))
+        .map(([i]) => i);
+      const orden = clausuras.includes(pista) ? [pista, ...clausuras.filter(i => i !== pista)] : clausuras;
+      if (!orden.length) throw new Error("no hay tarjetas de Clausura en " + rama + "/" + cat);
+      const vistos = [];
+      for (const i of orden) {
+        const abierto = await evaluar(`__abrir(${r}, ${c}, ${i})`);
+        vistos.push(i + ": " + JSON.stringify(abierto));
+        if (titulo.test(abierto)) {
+          if (i !== pista) console.log(nombre.padEnd(11) + "el torneo se movió a la tarjeta " + i + " (la pista decía " + pista + ")");
+          return i;
+        }
+      }
+      // Si ninguno dio, el error lista lo que abrió cada tarjeta: con solo "no lo encontré"
+      // no se sabe si cambió el título, si no abrió o si se leyó cualquier otra cosa.
+      throw new Error("no encontré " + titulo + " · abrí " + vistos.join(" | "));
+    };
+
     for (const nombre of pedidos) {
-      const [rama, cat, idx] = TORNEOS[nombre];
+      const [rama, cat, titulo, pista] = TORNEOS[nombre];
       let listo = false, ultimo = null;
       for (let intento = 1; intento <= 3 && !listo; intento++) {
         try {
+          const idx = await buscarTorneo(nombre, rama, cat, titulo, pista);
           const f = await evaluar(`__todas(${JSON.stringify(rama)}, ${JSON.stringify(cat)}, ${idx})`);
           if (!f.titulo.includes(" | ") || !f.n) throw new Error("no trajo los partidos (" + f.titulo + ")");
           const t = await evaluar(`__tabla(${JSON.stringify(rama)}, ${JSON.stringify(cat)}, ${idx})`);
@@ -103,7 +135,7 @@ const esperar = ms => new Promise(r => setTimeout(r, ms));
           listo = true;
         } catch (e) {
           ultimo = e;
-          console.log(nombre.padEnd(11) + "intento " + intento + " falló (" + String(e.message).slice(0, 60) + "), recargo");
+          console.log(nombre.padEnd(11) + "intento " + intento + " falló (" + String(e.message).slice(0, 400) + "), recargo");
           await cargar();
         }
       }
