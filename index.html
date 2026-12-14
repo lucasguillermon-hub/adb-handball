@@ -252,6 +252,10 @@ header{position:sticky;top:0;z-index:60;background:rgba(10,20,40,.92);backdrop-f
 .menu a.btn{color:var(--tinta)}
 .btn{display:inline-block;text-decoration:none;font-weight:700;font-size:14.5px;padding:11px 20px;border-radius:999px;border:0;cursor:pointer;background:var(--rosa-vivo);color:var(--tinta)}
 .btn:hover{background:#c9407b}
+/* Un botón apagado tiene que verse apagado: el prode lo deja así cuando ya jugaste, cuando
+   el partido empezó y entre temporadas, y sin esto queda igual de rosa que uno que anda. */
+.btn:disabled,.btn:disabled:hover{opacity:.5;cursor:default;background:var(--rosa-vivo)}
+input:disabled{opacity:.6;cursor:default}
 .btn.linea{background:transparent;border:1.5px solid var(--rosa);color:var(--rosa)}
 .btn.linea:hover{background:var(--rosa);color:var(--tinta)}
 .btn.oscuro{background:var(--tinta);color:#fff}
@@ -1601,7 +1605,18 @@ $("#prode-enviar").addEventListener("click", async e => {
 });
 
 if (plantelesConProde.length) pintarProde(plantelesConProde.slice().sort((x, y) => cuando(proximoDe(x), x) - cuando(proximoDe(y), y))[0]);
-else $("#prode-partido").textContent = "No hay partidos programados por ahora.";
+else {
+  /* Entre temporadas no hay partido que pronosticar. Sin esto quedan los dos casilleros y el
+     botón como los dejó el HTML: se puede escribir un resultado y apretar, y no pasa nada,
+     porque el que escucha el click corta cuando no hay plantel elegido. El patrocinio rota
+     por partido, así que sin partido tampoco hay marca: esa línea se saca en vez de dejar
+     "El prode del Bosco, con —". */
+  $("#prode-partido").textContent = "No hay partidos programados por ahora.";
+  $("#prode-local").disabled = $("#prode-visita").disabled = $("#prode-enviar").disabled = true;
+  $("#prode-enviar").textContent = "Vuelve con el próximo torneo";
+  $("#sponsor-prode").closest(".patro").remove();
+  $("#prode-aviso").textContent = "El prode vuelve cuando la liga publique el fixture del torneo que viene.";
+}
 
 /* ============================ beneficios ============================
    Con DATOS.mostrarBeneficios en false, la sección y sus links no existen. */
